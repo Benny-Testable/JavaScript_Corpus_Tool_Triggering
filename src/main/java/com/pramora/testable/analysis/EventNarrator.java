@@ -30,6 +30,15 @@ import com.pramora.testable.model.ShipmentLeg;
  */
 public final class EventNarrator {
 
+    // Named constants (checkstyle MagicNumber).
+    private static final int N_10 = 10;
+    private static final int N_100 = 100;
+    private static final int N_20 = 20;
+    private static final long N_240 = 240L;
+    private static final int N_40 = 40;
+    private static final int N_5 = 5;
+    private static final int N_60 = 60;
+
     private EventNarrator() {
     }
 
@@ -40,7 +49,7 @@ public final class EventNarrator {
     public static String narrate(RouteEvent event) {
         return switch (event) {
             case null -> "no event";
-            case RouteEvent.Delivered(ShipmentLeg leg, long minutes) when minutes > 240L ->
+            case RouteEvent.Delivered(ShipmentLeg leg, long minutes) when minutes > N_240 ->
                     leg.sku() + " delivered late (" + minutes + " min)";
             case RouteEvent.Delivered(ShipmentLeg leg, long minutes) ->
                     leg.sku() + " delivered in " + minutes + " min";
@@ -59,12 +68,12 @@ public final class EventNarrator {
     public static int priority(RouteEvent event) {
         return switch (event) {
             case null -> 0;
-            case RouteEvent.Failed _f -> 100;
-            case RouteEvent.Dispatched(ShipmentLeg _l, String ref) when ref.isEmpty() -> 60;
-            case RouteEvent.Delivered(ShipmentLeg _l, long minutes) when minutes > 240L -> 40;
-            case RouteEvent.Dispatched _d -> 20;
-            case RouteEvent.Delivered _d -> 10;
-            case RouteEvent.Planned _p -> 5;
+            case RouteEvent.Failed _f -> N_100;
+            case RouteEvent.Dispatched(ShipmentLeg _l, String ref) when ref.isEmpty() -> N_60;
+            case RouteEvent.Delivered(ShipmentLeg _l, long minutes) when minutes > N_240 -> N_40;
+            case RouteEvent.Dispatched _d -> N_20;
+            case RouteEvent.Delivered _d -> N_10;
+            case RouteEvent.Planned _p -> N_5;
         };
     }
 

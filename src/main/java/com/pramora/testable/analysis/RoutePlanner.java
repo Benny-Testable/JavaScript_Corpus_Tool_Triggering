@@ -3,7 +3,6 @@ package com.pramora.testable.analysis;
 import java.util.List;
 
 import com.pramora.testable.model.Order;
-import com.pramora.testable.model.OrderLine;
 import com.pramora.testable.model.ShipmentLeg;
 
 /**

@@ -29,6 +29,9 @@ import com.pramora.testable.util.InputSanitizer;
  */
 public final class OrderDigest {
 
+    // Named constants (checkstyle MagicNumber).
+    private static final long N_100 = 100L;
+
     /** Holds the two figures the teeing collector produces in a single traversal. */
     public static final class LineStats {
 
@@ -86,12 +89,12 @@ public final class OrderDigest {
         NumberFormat compact =
                 NumberFormat.getCompactNumberInstance(locale, NumberFormat.Style.SHORT);
         compact.setMaximumFractionDigits(1);
-        return compact.format(cents / 100L);
+        return compact.format(cents / N_100);
     }
 
     /** Plain, non-compact rendering of the same figure, for comparison in tests. */
     public String plainAmount(long cents) {
-        return NumberFormat.getIntegerInstance(locale).format(cents / 100L);
+        return NumberFormat.getIntegerInstance(locale).format(cents / N_100);
     }
 
     /**

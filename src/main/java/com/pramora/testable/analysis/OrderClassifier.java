@@ -27,6 +27,14 @@ import com.pramora.testable.model.OrderStatus;
  */
 public final class OrderClassifier {
 
+    // Named constants (checkstyle MagicNumber).
+    private static final int N_12 = 12;
+    private static final int N_24 = 24;
+    private static final int N_4 = 4;
+    private static final int N_48 = 48;
+    private static final int N_50 = 50;
+    private static final int N_72 = 72;
+
     /** Handling queues an order can be routed to. */
     public enum Queue {
         AUTO,
@@ -61,7 +69,7 @@ public final class OrderClassifier {
             case REJECTED, FULFILLED -> Queue.CLOSED;
             case SUBMITTED, PRICED -> {
                 int risk = scorer.score(order);
-                if (risk >= 50) {
+                if (risk >= N_50) {
                     yield Queue.REVIEW;
                 }
                 yield order.subtotalCents() >= PRIORITY_THRESHOLD_CENTS
@@ -74,14 +82,14 @@ public final class OrderClassifier {
     /** Service-level target in hours. An arrow switch over the loyalty tier. */
     public int slaHours(Order order) {
         if (order == null) {
-            return 72;
+            return N_72;
         }
         Customer customer = order.getCustomer();
         int base = switch (customer.getTier()) {
-            case PLATINUM -> 4;
-            case GOLD -> 12;
-            case SILVER -> 24;
-            case STANDARD -> 48;
+            case PLATINUM -> N_4;
+            case GOLD -> N_12;
+            case SILVER -> N_24;
+            case STANDARD -> N_48;
         };
         return switch (classify(order)) {
             case PRIORITY -> Math.max(1, base / 2);

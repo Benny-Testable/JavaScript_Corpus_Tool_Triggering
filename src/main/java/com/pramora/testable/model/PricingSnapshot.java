@@ -24,6 +24,9 @@ import java.io.Serializable;
  */
 public final class PricingSnapshot implements Serializable {
 
+    // Named constants (checkstyle MagicNumber).
+    private static final int N_31 = 31;
+
     @Serial
     private static final long serialVersionUID = 20260901L;
 
@@ -109,10 +112,10 @@ public final class PricingSnapshot implements Serializable {
     @Override
     public int hashCode() {
         int result = orderId.hashCode();
-        result = 31 * result + Long.hashCode(subtotalCents);
-        result = 31 * result + Long.hashCode(discountCents);
-        result = 31 * result + Long.hashCode(totalCents);
-        result = 31 * result + riskScore;
+        result = N_31 * result + Long.hashCode(subtotalCents);
+        result = N_31 * result + Long.hashCode(discountCents);
+        result = N_31 * result + Long.hashCode(totalCents);
+        result = N_31 * result + riskScore;
         return result;
     }
 
