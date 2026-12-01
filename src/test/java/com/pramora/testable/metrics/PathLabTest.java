@@ -55,4 +55,9 @@ public class PathLabTest {
         assertEquals(0, lab.loopPaths(0));
         assertEquals(18, lab.loopPaths(10));
     }
+
+    @Test
+    public void nestedAllPositive() {
+        assertEquals(3, lab.nested(1, 1, 1));
+    }
 }
