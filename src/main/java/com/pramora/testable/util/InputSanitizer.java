@@ -1,7 +1,6 @@
 package com.pramora.testable.util;
 
 import java.io.IOException;
-import java.io.Reader;
 import java.io.StringReader;
 
 /**
