@@ -29,4 +29,9 @@ public class CognitiveLabTest {
         assertEquals(1, lab.collatzSteps(2));
         assertEquals(6, lab.collatzSteps(10));
     }
+
+    @Test
+    public void collatzOfTwoIsOneStep() {
+        assertEquals(1, lab.collatzSteps(2));
+    }
 }
