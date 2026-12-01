@@ -30,4 +30,9 @@ public class LintLabTest {
     public void logDoesNotThrow() {
         lab.log("lint lab");
     }
+
+    @Test
+    public void describeOne() {
+        assertEquals("one", lab.describe(1));
+    }
 }
