@@ -44,8 +44,10 @@ public class PathLabTest {
     }
 
     @Test
-    public void neverTrueAlwaysReturnsInput() {
-        assertEquals(7, lab.neverTrue(7));
+    public void narrowWindowFlagsOnlyEleven() {
+        assertEquals(7, lab.narrowWindow(7));
+        assertEquals(-1, lab.narrowWindow(11));
+        assertEquals(12, lab.narrowWindow(12));
     }
 
     @Test
