@@ -42,4 +42,9 @@ public class DefUseLabTest {
     public void crossFunctionOfOne() {
         assertEquals(7, lab.crossFunction(1));
     }
+
+    @Test
+    public void crossFunctionOfTwo() {
+        assertEquals(19, lab.crossFunction(2));
+    }
 }
